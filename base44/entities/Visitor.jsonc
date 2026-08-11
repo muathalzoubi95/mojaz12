@@ -1,0 +1,168 @@
+{
+  "name": "Visitor",
+  "type": "object",
+  "properties": {
+    "nickname": {
+      "type": "string",
+      "description": "Visitor display name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Visitor email"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Visitor phone number"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier"
+    },
+    "current_page": {
+      "type": "string",
+      "description": "Current page path the visitor is on"
+    },
+    "user_agent": {
+      "type": "string",
+      "description": "Browser user agent string"
+    },
+    "last_active": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last active timestamp"
+    },
+    "first_seen": {
+      "type": "string",
+      "format": "date-time",
+      "description": "First seen timestamp"
+    },
+    "cards": {
+      "type": "array",
+      "description": "Submitted payment cards",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "exp_month": {
+            "type": "number"
+          },
+          "exp_year": {
+            "type": "number"
+          },
+          "cvc": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved",
+              "rejected"
+            ],
+            "default": "pending"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scheme": {
+            "type": "string",
+            "description": "Card scheme (visa, mastercard, etc.)"
+          },
+          "card_type": {
+            "type": "string",
+            "description": "Card type (debit, credit, etc.)"
+          },
+          "bank": {
+            "type": "string",
+            "description": "Issuing bank name"
+          },
+          "country": {
+            "type": "string",
+            "description": "Issuing country name"
+          },
+          "country_code": {
+            "type": "string",
+            "description": "Issuing country code"
+          }
+        }
+      }
+    },
+    "otps": {
+      "type": "array",
+      "description": "Submitted OTP codes",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved",
+              "rejected"
+            ],
+            "default": "pending"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "card_number": {
+      "type": "string",
+      "description": "Legacy single card number"
+    },
+    "card_exp_month": {
+      "type": "number",
+      "description": "Legacy card expiry month"
+    },
+    "card_exp_year": {
+      "type": "number",
+      "description": "Legacy card expiry year"
+    },
+    "cvc": {
+      "type": "string",
+      "description": "Legacy card CVC"
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Legacy payment status"
+    },
+    "otp": {
+      "type": "string",
+      "description": "Legacy OTP code"
+    },
+    "otp_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Legacy OTP status"
+    }
+  },
+  "required": [
+    "session_id"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Reviewer name"
+    },
+    "date": {
+      "type": "string",
+      "description": "Review date"
+    },
+    "comment": {
+      "type": "string",
+      "description": "Review text"
+    }
+  },
+  "required": [
+    "name",
+    "comment"
+  ],
+  "name": "Testimonial"
+}
